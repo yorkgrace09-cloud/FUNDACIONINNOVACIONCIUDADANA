@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qué Hacemos | Fundación Innovación Ciudadana</title>
+  <meta name="description" content="Conoce las 6 grandes líneas de acción de la Fundación Innovación Ciudadana: Deporte, Educación, Desarrollo Económico, Inclusión, Innovación y Cultura.">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  
+  <style>
+    .page-hero {
+      background-color: #FFFFFF;
+      color: var(--text-main);
+      padding: 4.5rem 0 3.5rem 0;
+      text-align: center;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .action-pillar {
+      background-color: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-color);
+      padding: 3.5rem;
+      margin-bottom: 3.5rem;
+      box-shadow: var(--shadow-md);
+      transition: var(--transition);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    .action-pillar:nth-child(even) {
+      grid-template-columns: 0.9fr 1.1fr;
+    }
+
+    .action-pillar:hover {
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(0, 78, 137, 0.3);
+    }
+
+    .pillar-num {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--accent-warm);
+      letter-spacing: 2px;
+      margin-bottom: 0.5rem;
+      display: block;
+      text-transform: uppercase;
+    }
+
+    .pillar-title {
+      font-size: clamp(1.75rem, 3vw, 2.25rem);
+      font-weight: 800;
+      margin-bottom: 1.25rem;
+      color: var(--primary-navy);
+    }
+
+    .pillar-text {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+
+    .pillar-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .pillar-tag-item {
+      background-color: var(--bg-muted);
+      color: var(--primary-navy);
+      padding: 0.6rem 1.1rem;
+      border-radius: var(--radius-full);
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: 1px solid var(--border-color);
+    }
+
+    .pillar-img-box img {
+      border-radius: var(--radius-md);
+      width: 100%;
+      height: 380px;
+      object-fit: cover;
+      box-shadow: var(--shadow-md);
+    }
+
+    @media (max-width: 992px) {
+      .action-pillar, .action-pillar:nth-child(even) {
+        grid-template-columns: 1fr;
+        padding: 2.25rem;
+      }
+      .action-pillar:nth-child(even) .pillar-img-box {
+        order: 2;
+      }
+      .pillar-img-box img {
+        height: 280px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <nav class="navbar">
+        <a href="index.html" class="brand-logo">
+          <img src="assets/images/logo-funda.png" alt="Logo Fundación Innovación Ciudadana">
+        </a>
+
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">INICIO</a></li>
+          <li><a href="quienes-somos.html" class="nav-link">QUIÉNES SOMOS</a></li>
+          <li><a href="que-hacemos.html" class="nav-link active">QUÉ HACEMOS</a></li>
+          <li><a href="participa.html" class="nav-link">PARTICIPA</a></li>
+          <li><a href="actualidad.html" class="nav-link">ACTUALIDAD</a></li>
+          <li><a href="contacto.html" class="nav-link">CONTACTO</a></li>
+        </ul>
+
+        <div class="header-actions">
+          <a href="participa.html#propon-iniciativa" class="btn btn-outline-secondary btn-sm">PROPÓN UNA INICIATIVA</a>
+          <a href="participa.html#se-voluntario" class="btn btn-primary btn-sm">QUIERO SER VOLUNTARIO</a>
+        </div>
+
+        <button class="mobile-toggle" id="mobileToggleBtn" aria-label="Abrir Menú">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="mobile-drawer" id="mobileDrawer">
+    <div class="mobile-drawer-header">
+      <img src="assets/images/logo-completo.png" alt="Fundación Innovación Ciudadana">
+      <button class="mobile-close" id="mobileCloseBtn">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <ul class="mobile-nav-list">
+      <li><a href="index.html" class="mobile-nav-link">INICIO</a></li>
+      <li><a href="quienes-somos.html" class="mobile-nav-link">QUIÉNES SOMOS</a></li>
+      <li><a href="que-hacemos.html" class="mobile-nav-link active">QUÉ HACEMOS</a></li>
+      <li><a href="participa.html" class="mobile-nav-link">PARTICIPA</a></li>
+      <li><a href="actualidad.html" class="mobile-nav-link">ACTUALIDAD</a></li>
+      <li><a href="contacto.html" class="mobile-nav-link">CONTACTO</a></li>
+    </ul>
+    <div class="mobile-drawer-actions">
+      <a href="participa.html#propon-iniciativa" class="btn btn-outline-secondary" style="width:100%">PROPÓN UNA INICIATIVA</a>
+      <a href="participa.html#se-voluntario" class="btn btn-primary" style="width:100%">QUIERO SER VOLUNTARIO</a>
+    </div>
+  </aside>
+
+  <!-- HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <div style="max-width: 850px; margin: 0 auto;">
+        <span class="section-tag">Programas & Impacto</span>
+        <h1 style="font-size: clamp(2.2rem, 4.5vw, 3.4rem); font-weight: 800; color: var(--primary-navy); margin-bottom: 1.25rem;">
+          Convertimos ideas y necesidades en oportunidades de transformación
+        </h1>
+        <p style="font-size: 1.2rem; color: var(--text-muted); line-height: 1.65;">
+          Desarrollamos y articulamos programas que fortalecen capacidades, generan oportunidades y mejoran la calidad de vida de las comunidades.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 LÍNEAS DE ACCIÓN -->
+  <section class="section-padding bg-white">
+    <div class="container">
+
+      <!-- 01 DEPORTE Y RECREACIÓN -->
+      <div class="action-pillar" id="deporte">
+        <div class="pillar-content">
+          <span class="pillar-num">01 — Deporte y recreación comunitaria</span>
+          <h2 class="pillar-title">El deporte también construye ciudadanía</h2>
+          <p class="pillar-text">
+            Promovemos el deporte y la recreación como herramientas para el desarrollo integral, la inclusión social, la convivencia y la construcción de comunidades más saludables.
+          </p>
+          <div class="pillar-tags">
+            <span class="pillar-tag-item"><i class="fa-solid fa-basketball text-amber-500"></i> Infraestructura deportiva</span>
+            <span class="pillar-tag-item"><i class="fa-solid fa-user-ninja"></i> Formación deportiva</span>
+            <span class="pillar-tag-item"><i class="fa-solid fa-icons"></i> Actividades recreativas</span>
+            <span class="pillar-tag-item"><i class="fa-solid fa-people-group"></i> Programas comunitarios</span>
+            <span class="pillar-tag-item"><i class="fa-solid fa-heart-pulse"></i> Uso saludable del tiempo libre</span>
+          </div>
+        </div>
+        <div class="pillar-img-box">
+          <img src="assets/images/sports.jpg" alt="Deporte y recreación comunitaria">
+        </div>
+      </div>
+
+      <!-- 02 EDUCACIÓN -->
+      <div class="action-pillar" id="educacion">
+        <div class="pillar-img-box">
+          <img src="assets/images/education.jpg" alt="Programas educativos y talleres">
+        </div>
+        <div class="pillar-content">
+          <span class="pillar-num" style="color:var(--primary-blue);">02 — Educación</span>
+          <h2 class="pillar-title">Educar es ampliar las posibilidades de transformar el futuro</h2>
+          <p class="pillar-text">
+            Impulsamos programas educativos, formación técnica y proyectos académicos que amplíen las oportunidades de aprendizaje y desarrollo.
+          </p>
+          <div class="pillar-tags">
+            <span class="pillar-tag-item"><i class="fa-solid fa-child"></i> Educación inicial</span>
+            <span class="pillar-tag-item"><i class="fa-solid fa-book-open"></i> Educación primaria</span>
+            <span class="pillar-tag-item"><i class="fa-solid fa-school"></i> Bachillerato</span>
+            <span class="pillar-tag-item"><i class="fa-solid fa-screwdriver-wrench"></i> Educación técnica</span>
+            <span class="pillar-tag-item"><i class="fa-solid fa-chalkboard-user"></i> Talleres y seminarios</span>
+            <span class="pillar-tag-item"><i class="fa-solid fa-compass"></i> Orientación académica</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 03 DESARROLLO ECONÓMICO Y EMPLEO -->
+      <div class="action-pillar" id="desarrollo-economico">
+        <div class="pillar-content">
+          <span class="pillar-num" style="color:#2E7D32;">03 — Desarrollo económico y empleo</span>
+          <h2 class="pillar-title">Comunidades con oportunidades son comunidades con futuro</h2>
+          <p class="pillar-text">
+            Promovemos capacitación, empleo, emprendimiento y modelos de desarrollo económico local.
+          </p>
+          <div class="pillar-tags">
+            <span class="pillar-tag-item"><i class="fa-solid fa-gears"></i> Capacitación técnica</span>
+            <span class="pillar-tag-item"><i class="fa-solid fa-briefcase"></i> Formación para el empleo</span>
+            <span class="pillar-tag-item"><i class="fa-solid fa-chart-pie"></i> Desarrollo local</span>
+            <span class="pillar-tag-item"><i class="fa-solid fa-rocket"></i> Emprendimiento</span>
+            <span class="pillar-tag-item"><i class="fa-solid fa-headset"></i> Asistencia técnica</span>
+            <span class="pillar-tag-item"><i class="fa-solid fa-coins"></i> Microcrédito y mecanismos de financiamiento según la viabilidad de cada proyecto</span>
+          </div>
+        </div>
+        <div class="pillar-img-box">
+          <img src="assets/images/hero-community.jpg" alt="Capacitación y desarrollo económico local">
+        </div>
+      </div>
+
+      <!-- 04 INCLUSIÓN Y ASISTENCIA SOCIAL -->
+      <div class="action-pillar" id="inclusion">
+        <div class="pillar-img-box">
+          <img src="assets/images/social-inclusion.jpg" alt="Inclusión y asistencia social">
+        </div>
+        <div class="pillar-content">
+          <span class="pillar-num" style="color:#D32F2F;">04 — Inclusión y asistencia social</span>
+          <h2 class="pillar-title">Una sociedad justa no deja a nadie atrás</h2>
+          <p class="pillar-text">
+            Trabajamos por el bienestar y la inclusión de personas y comunidades en situación de vulnerabilidad.
+          </p>
+          <div class="pillar-tags">
+            <span class="pillar-tag-item"><i class="fa-solid fa-children"></i> Niños, niñas y adolescentes</span>
+            <span class="pillar-tag-item"><i class="fa-solid fa-user-graduate"></i> Jóvenes</span>
+            <span class="pillar-tag-item"><i class="fa-solid fa-person-cane"></i> Adultos mayores</span>
+            <span class="pillar-tag-item"><i class="fa-solid fa-users"></i> Minorías</span>
+            <span class="pillar-tag-item"><i class="fa-solid fa-house-chimney-crack"></i> Familias vulnerables</span>
+            <span class="pillar-tag-item"><i class="fa-solid fa-scale-balanced"></i> Derechos humanos</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 05 INNOVACIÓN, INVESTIGACIÓN Y VIVIENDA -->
+      <div class="action-pillar" id="innovacion">
+        <div class="pillar-content">
+          <span class="pillar-num" style="color:#009688;">05 — Innovación, investigación y vivienda</span>
+          <h2 class="pillar-title">Innovar es encontrar nuevas respuestas a viejos desafíos</h2>
+          <p class="pillar-text">
+            Promovemos investigación, innovación social, tecnología y soluciones habitacionales de interés social.
+          </p>
+          <div class="pillar-tags">
+            <span class="pillar-tag-item"><i class="fa-solid fa-lightbulb"></i> Innovación social</span>
+            <span class="pillar-tag-item"><i class="fa-solid fa-magnifying-glass-chart"></i> Investigación aplicada</span>
+            <span class="pillar-tag-item"><i class="fa-solid fa-laptop-code"></i> Desarrollo tecnológico</span>
+            <span class="pillar-tag-item"><i class="fa-solid fa-clipboard-list"></i> Estudios comunitarios</span>
+            <span class="pillar-tag-item"><i class="fa-solid fa-puzzle-piece"></i> Soluciones sociales</span>
+            <span class="pillar-tag-item"><i class="fa-solid fa-house-user"></i> Vivienda de interés social</span>
+          </div>
+        </div>
+        <div class="pillar-img-box">
+          <img src="assets/images/innovation.jpg" alt="Innovación social y desarrollo tecnológico">
+        </div>
+      </div>
+
+      <!-- 06 CULTURA, COMUNICACIÓN Y COOPERACIÓN -->
+      <div class="action-pillar" id="cultura">
+        <div class="pillar-img-box">
+          <img src="assets/images/volunteers.jpg" alt="Cultura, comunicación y cooperación voluntaria">
+        </div>
+        <div class="pillar-content">
+          <span class="pillar-num" style="color:#7B1FA2;">06 — Cultura, comunicación y cooperación</span>
+          <h2 class="pillar-title">Las ideas también transforman</h2>
+          <p class="pillar-text">
+            Promovemos cultura, comunicación, investigación, voluntariado y cooperación nacional e internacional.
+          </p>
+          <div class="pillar-tags">
+            <span class="pillar-tag-item"><i class="fa-solid fa-bullhorn"></i> Campañas ciudadanas</span>
+            <span class="pillar-tag-item"><i class="fa-solid fa-comments"></i> Comunicación social</span>
+            <span class="pillar-tag-item"><i class="fa-solid fa-palette"></i> Cultura</span>
+            <span class="pillar-tag-item"><i class="fa-solid fa-hands-holding"></i> Voluntariado</span>
+            <span class="pillar-tag-item"><i class="fa-solid fa-arrow-rotate-left"></i> Intercambios</span>
+            <span class="pillar-tag-item"><i class="fa-solid fa-book"></i> Investigación</span>
+            <span class="pillar-tag-item"><i class="fa-solid fa-building-columns"></i> Bibliotecas y espacios culturales</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CLOSING SECTION -->
+  <section class="section-padding" style="background-color: var(--bg-muted);">
+    <div class="container">
+      <div class="text-center" style="max-width: 800px; margin: 0 auto;">
+        <span class="section-tag">Metodología de Impacto</span>
+        <h2 class="section-title">Nuestro trabajo comienza escuchando</h2>
+        <p class="section-lead" style="margin: 0 auto 2.5rem auto;">
+          Cada proyecto parte de una necesidad, identifica oportunidades, reúne capacidades y busca generar resultados sostenibles.
+        </p>
+        <div>
+          <a href="participa.html#propon-iniciativa" class="btn btn-primary btn-lg">
+            <i class="fa-solid fa-lightbulb"></i> PROPÓN UNA INICIATIVA
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="assets/images/logo-completo.png" alt="Fundación Innovación Ciudadana">
+          <p class="footer-slogan">
+            “Ser ciudadanos es más que tener derechos, es asumir el poder de transformar”
+          </p>
+          <p style="font-size: 0.85rem; color:#94A3B8;">
+            CIUDADANÍA &bull; INNOVACIÓN &bull; ACCIÓN &bull; TRANSFORMACIÓN
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Navegación</h4>
+          <ul class="footer-links">
+            <li><a href="index.html"><i class="fa-solid fa-chevron-right"></i> Inicio</a></li>
+            <li><a href="quienes-somos.html"><i class="fa-solid fa-chevron-right"></i> Quiénes Somos</a></li>
+            <li><a href="que-hacemos.html"><i class="fa-solid fa-chevron-right"></i> Qué Hacemos</a></li>
+            <li><a href="participa.html"><i class="fa-solid fa-chevron-right"></i> Participa</a></li>
+            <li><a href="actualidad.html"><i class="fa-solid fa-chevron-right"></i> Actualidad</a></li>
+            <li><a href="contacto.html"><i class="fa-solid fa-chevron-right"></i> Contacto</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Líneas de Acción</h4>
+          <ul class="footer-links">
+            <li><a href="que-hacemos.html#educacion"><i class="fa-solid fa-graduation-cap"></i> Educación</a></li>
+            <li><a href="que-hacemos.html#deporte"><i class="fa-solid fa-futbol"></i> Deporte y Recreación</a></li>
+            <li><a href="que-hacemos.html#desarrollo-economico"><i class="fa-solid fa-chart-line"></i> Desarrollo Económico</a></li>
+            <li><a href="que-hacemos.html#inclusion"><i class="fa-solid fa-hand-holding-heart"></i> Inclusión Social</a></li>
+            <li><a href="que-hacemos.html#innovacion"><i class="fa-solid fa-lightbulb"></i> Innovación Social</a></li>
+            <li><a href="que-hacemos.html#cultura"><i class="fa-solid fa-globe"></i> Cultura & Cooperación</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Contacto Institucional</h4>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-location-dot"></i>
+            <div>
+              <strong>Dirección:</strong><br>
+              <span class="placeholder-tag">[AGREGAR DIRECCIÓN INSTITUCIONAL]</span>
+            </div>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-envelope"></i>
+            <div>
+              <strong>Correo:</strong><br>
+              <span class="placeholder-tag">[AGREGAR CORREO INSTITUCIONAL]</span>
+            </div>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-phone"></i>
+            <div>
+              <strong>Teléfono:</strong><br>
+              <span class="placeholder-tag">[AGREGAR TELÉFONO]</span>
+            </div>
+          </div>
+
+          <div class="social-links">
+            <a href="#" class="social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" class="social-btn" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          &copy; 2026 Fundación Innovación Ciudadana. Todos los derechos reservados.
+        </div>
+        <div>
+          Desarrollo Social, Comunitario y Humano de Venezuela
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

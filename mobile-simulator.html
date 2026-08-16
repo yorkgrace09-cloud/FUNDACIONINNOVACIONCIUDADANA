@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulador Móvil Smartphone | Fundación Innovación Ciudadana</title>
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+      color: #F8FAFC;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 1.5rem;
+    }
+
+    /* Toolbar Header */
+    .simulator-bar {
+      background: rgba(30, 41, 59, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      width: 100%;
+      max-width: 900px;
+      margin-bottom: 2rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .sim-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: #00A896;
+    }
+
+    .sim-controls {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .sim-select, .sim-btn {
+      background: #0F172A;
+      color: #F8FAFC;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      outline: none;
+    }
+
+    .sim-select:hover, .sim-btn:hover {
+      border-color: #00A896;
+      background: #1E293B;
+    }
+
+    .sim-btn-primary {
+      background: #004E89;
+      border-color: #004E89;
+      color: #FFFFFF;
+    }
+
+    .sim-btn-primary:hover {
+      background: #00A896;
+      border-color: #00A896;
+    }
+
+    /* Smartphone Device Container */
+    .phone-stage {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      flex: 1;
+    }
+
+    /* Smartphone Mockup Frame (iPhone Style) */
+    .smartphone-frame {
+      position: relative;
+      width: 393px;
+      height: 830px;
+      background: #090D16;
+      border-radius: 54px;
+      box-shadow: 
+        0 0 0 12px #1E293B,
+        0 0 0 14px #0F172A,
+        0 25px 60px rgba(0, 0, 0, 0.6);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.3s ease;
+    }
+
+    /* Dynamic Island / Notch */
+    .phone-notch {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 110px;
+      height: 28px;
+      background: #000000;
+      border-radius: 20px;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 12px;
+    }
+
+    .camera-lens {
+      width: 10px;
+      height: 10px;
+      background: #111827;
+      border-radius: 50%;
+      border: 1px solid #1E293B;
+    }
+
+    /* Phone Screen Viewport */
+    .phone-screen {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #FFFFFF;
+      border-radius: 46px;
+      overflow: hidden;
+      padding-top: 36px;
+    }
+
+    .phone-iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    /* Home Bar Indicator */
+    .home-bar {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 130px;
+      height: 4px;
+      background: rgba(0, 0, 0, 0.4);
+      border-radius: 2px;
+      z-index: 100;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SIMULATOR CONTROLS -->
+  <header class="simulator-bar">
+    <div class="sim-brand">
+      <i class="fa-solid fa-mobile-screen-button"></i>
+      <span>Simulador Móvil Smart</span>
+    </div>
+
+    <div class="sim-controls">
+      <label for="pageSelect" style="font-size:0.85rem; color:#94A3B8;">Página:</label>
+      <select id="pageSelect" class="sim-select" onchange="changePage(this.value)">
+        <option value="index.html">🏠 Inicio</option>
+        <option value="quienes-somos.html">👥 Quiénes Somos</option>
+        <option value="que-hacemos.html">⚡ Qué Hacemos</option>
+        <option value="participa.html">🤝 Participa</option>
+        <option value="actualidad.html">📰 Actualidad</option>
+        <option value="contacto.html">📞 Contacto</option>
+      </select>
+
+      <button class="sim-btn" onclick="reloadIframe()" title="Recargar"><i class="fa-solid fa-rotate-right"></i> Recargar</button>
+      <a id="extLink" href="index.html" target="_blank" class="sim-btn sim-btn-primary">
+        Abrir Completa <i class="fa-solid fa-arrow-up-right-from-square"></i>
+      </a>
+    </div>
+  </header>
+
+  <!-- SMARTPHONE STAGE -->
+  <main class="phone-stage">
+    <div class="smartphone-frame" id="phoneFrame">
+      <!-- Dynamic Island Notch -->
+      <div class="phone-notch">
+        <div class="camera-lens"></div>
+      </div>
+
+      <!-- Live Web Screen Viewport -->
+      <div class="phone-screen">
+        <iframe id="mobileIframe" class="phone-iframe" src="index.html"></iframe>
+      </div>
+
+      <!-- Home Bar Indicator -->
+      <div class="home-bar"></div>
+    </div>
+  </main>
+
+  <script>
+    function changePage(page) {
+      const iframe = document.getElementById('mobileIframe');
+      const extLink = document.getElementById('extLink');
+      iframe.src = page;
+      extLink.href = page;
+    }
+
+    function reloadIframe() {
+      const iframe = document.getElementById('mobileIframe');
+      iframe.src = iframe.src;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto | Fundación Innovación Ciudadana</title>
+  <meta name="description" content="Ponte en contacto con la Fundación Innovación Ciudadana. Presenta proyectos, inscríbete como voluntario o establece alianzas institucionales.">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  
+  <style>
+    .page-hero {
+      background-color: #FFFFFF;
+      color: var(--text-main);
+      padding: 4.5rem 0 3.5rem 0;
+      text-align: center;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3.5rem;
+      align-items: start;
+    }
+
+    .form-container {
+      background-color: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-color);
+      padding: 3rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--primary-navy);
+      margin-bottom: 0.5rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.85rem 1.1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary-blue);
+      box-shadow: 0 0 0 3px rgba(0, 78, 137, 0.15);
+      background-color: #FFFFFF;
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 140px;
+    }
+
+    .info-card {
+      background-color: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-color);
+      padding: 2.5rem;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 2rem;
+    }
+
+    .contact-detail-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .contact-icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(0, 78, 137, 0.08);
+      color: var(--primary-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .map-placeholder-box {
+      width: 100%;
+      height: 280px;
+      background-color: #E2E8F0;
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      border: 2px dashed #CBD5E1;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .alert-success-custom {
+      background-color: #DEF7EC;
+      border: 1px solid #31C48D;
+      color: #03543F;
+      padding: 1.25rem;
+      border-radius: var(--radius-sm);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .quote-item-box {
+      background-color: var(--bg-surface);
+      border-left: 4px solid var(--accent-warm);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 1.5rem 2rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (max-width: 992px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-container {
+        padding: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <nav class="navbar">
+        <a href="index.html" class="brand-logo">
+          <img src="assets/images/logo-funda.png" alt="Logo Fundación Innovación Ciudadana">
+        </a>
+
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">INICIO</a></li>
+          <li><a href="quienes-somos.html" class="nav-link">QUIÉNES SOMOS</a></li>
+          <li><a href="que-hacemos.html" class="nav-link">QUÉ HACEMOS</a></li>
+          <li><a href="participa.html" class="nav-link">PARTICIPA</a></li>
+          <li><a href="actualidad.html" class="nav-link">ACTUALIDAD</a></li>
+          <li><a href="contacto.html" class="nav-link active">CONTACTO</a></li>
+        </ul>
+
+        <div class="header-actions">
+          <a href="participa.html#propon-iniciativa" class="btn btn-outline-secondary btn-sm">PROPÓN UNA INICIATIVA</a>
+          <a href="participa.html#se-voluntario" class="btn btn-primary btn-sm">QUIERO SER VOLUNTARIO</a>
+        </div>
+
+        <button class="mobile-toggle" id="mobileToggleBtn" aria-label="Abrir Menú">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="mobile-drawer" id="mobileDrawer">
+    <div class="mobile-drawer-header">
+      <img src="assets/images/logo-completo.png" alt="Fundación Innovación Ciudadana">
+      <button class="mobile-close" id="mobileCloseBtn">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <ul class="mobile-nav-list">
+      <li><a href="index.html" class="mobile-nav-link">INICIO</a></li>
+      <li><a href="quienes-somos.html" class="mobile-nav-link">QUIÉNES SOMOS</a></li>
+      <li><a href="que-hacemos.html" class="mobile-nav-link">QUÉ HACEMOS</a></li>
+      <li><a href="participa.html" class="mobile-nav-link">PARTICIPA</a></li>
+      <li><a href="actualidad.html" class="mobile-nav-link">ACTUALIDAD</a></li>
+      <li><a href="contacto.html" class="mobile-nav-link active">CONTACTO</a></li>
+    </ul>
+    <div class="mobile-drawer-actions">
+      <a href="participa.html#propon-iniciativa" class="btn btn-outline-secondary" style="width:100%">PROPÓN UNA INICIATIVA</a>
+      <a href="participa.html#se-voluntario" class="btn btn-primary" style="width:100%">QUIERO SER VOLUNTARIO</a>
+    </div>
+  </aside>
+
+  <!-- HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <div style="max-width: 850px; margin: 0 auto;">
+        <span class="section-tag">Comunicación Directa</span>
+        <h1 style="font-size: clamp(2.2rem, 4.5vw, 3.4rem); font-weight: 800; color: var(--primary-navy); margin-bottom: 1.25rem;">
+          Conversemos sobre cómo podemos transformar juntos
+        </h1>
+        <p style="font-size: 1.2rem; color: var(--text-muted); line-height: 1.65;">
+          Estamos abiertos a escuchar nuevas ideas, propuestas y oportunidades de colaboración.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT FORM & INFO SECTION -->
+  <section class="section-padding bg-white">
+    <div class="container">
+      <div class="contact-grid">
+
+        <!-- FORM CONTAINER -->
+        <div class="form-container">
+          <h2 style="font-size: 1.75rem; font-weight: 800; color: var(--primary-navy); margin-bottom: 1.5rem;">
+            Formulario Institucional
+          </h2>
+
+          <div id="formStatusMsg" style="display:none;"></div>
+
+          <form id="institutionalContactForm">
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label" for="fullName">Nombre y Apellido *</label>
+                <input type="text" id="fullName" class="form-control" placeholder="Ej. Carlos Mendoza" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="emailAddr">Correo Electrónico *</label>
+                <input type="email" id="emailAddr" class="form-control" placeholder="ejemplo@correo.com" required>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label" for="phoneNum">Teléfono de Contacto</label>
+                <input type="tel" id="phoneNum" class="form-control" placeholder="+58 (000) 000-0000">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="organization">Organización / Empresa / Institución</label>
+                <input type="text" id="organization" class="form-control" placeholder="Nombre de la entidad">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="contactReason">Motivo de Contacto *</label>
+              <select id="contactReason" class="form-control" required>
+                <option value="" disabled selected>Selecciona una opción...</option>
+                <option value="voluntario">Quiero ser voluntario.</option>
+                <option value="proyecto">Quiero presentar un proyecto.</option>
+                <option value="aliado">Quiero ser aliado.</option>
+                <option value="apoyar">Quiero apoyar un proyecto.</option>
+                <option value="empresa">Soy una empresa u organización.</option>
+                <option value="universidad">Soy estudiante o representante universitario.</option>
+                <option value="otro">Otro.</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="userMessage">Mensaje *</label>
+              <textarea id="userMessage" class="form-control" placeholder="Describe tu propuesta, inquietud o mensaje..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+              <i class="fa-solid fa-paper-plane"></i> ENVIAR MENSAJE
+            </button>
+          </form>
+        </div>
+
+        <!-- CONTACT DETAILS & MAP -->
+        <div>
+          <div class="info-card">
+            <h3 style="font-size: 1.35rem; font-weight: 800; color: var(--primary-navy); margin-bottom: 1.5rem;">
+              Información de Contacto
+            </h3>
+
+            <!-- Address -->
+            <div class="contact-detail-row">
+              <div class="contact-icon-box"><i class="fa-solid fa-location-dot"></i></div>
+              <div>
+                <strong style="color: var(--primary-navy);">Dirección Institucional:</strong><br>
+                <span class="placeholder-tag">[AGREGAR DIRECCIÓN]</span>
+              </div>
+            </div>
+
+            <!-- Email -->
+            <div class="contact-detail-row">
+              <div class="contact-icon-box" style="color:var(--accent-warm); background:rgba(255,107,0,0.1);"><i class="fa-solid fa-envelope"></i></div>
+              <div>
+                <strong style="color: var(--primary-navy);">Correo Electrónico:</strong><br>
+                <span class="placeholder-tag">[AGREGAR CORREO INSTITUCIONAL]</span>
+              </div>
+            </div>
+
+            <!-- Phone -->
+            <div class="contact-detail-row">
+              <div class="contact-icon-box" style="color:#2E7D32; background:rgba(46,125,50,0.1);"><i class="fa-solid fa-phone"></i></div>
+              <div>
+                <strong style="color: var(--primary-navy);">Teléfono:</strong><br>
+                <span class="placeholder-tag">[AGREGAR TELÉFONO]</span>
+              </div>
+            </div>
+
+            <!-- Social Media -->
+            <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color);">
+              <strong style="color: var(--primary-navy); display:block; margin-bottom:0.75rem;">Canales Oficiales:</strong>
+              <div class="social-links" style="margin-top:0;">
+                <a href="#" class="social-btn" style="background:var(--primary-navy);" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="social-btn" style="background:var(--primary-navy);" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" class="social-btn" style="background:var(--primary-navy);" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#" class="social-btn" style="background:var(--primary-navy);" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- MAP PLACEHOLDER CONTAINER -->
+          <div class="map-placeholder-box">
+            <i class="fa-solid fa-map-location-dot" style="font-size: 3rem; color: var(--primary-blue); margin-bottom: 1rem;"></i>
+            <h4 style="font-weight: 700; color: var(--primary-navy); margin-bottom: 0.25rem;">Ubicación de la Fundación</h4>
+            <span class="placeholder-tag">[AGREGAR MAPA DE UBICACIÓN GOOGLE MAPS]</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: CONSTRUYAMOS CONEXIONES -->
+  <section class="section-padding" style="background-color: var(--bg-muted);">
+    <div class="container">
+      <div class="text-center" style="max-width: 850px; margin: 0 auto 3rem auto;">
+        <span class="section-tag">Red Ciudadana</span>
+        <h2 class="section-title">Construyamos conexiones</h2>
+        <p class="section-lead" style="margin: 0 auto;">
+          La Fundación Innovación Ciudadana busca construir una red de ciudadanos y organizaciones comprometidas con el desarrollo de Venezuela.
+        </p>
+      </div>
+
+      <div style="max-width: 750px; margin: 0 auto 3rem auto;">
+        <div class="quote-item-box">
+          <strong style="color:var(--primary-navy); font-size:1.15rem;">“Si tienes una idea, queremos escucharla.”</strong>
+        </div>
+        <div class="quote-item-box" style="border-left-color: var(--primary-blue);">
+          <strong style="color:var(--primary-navy); font-size:1.15rem;">“Si tienes capacidades, queremos conectarlas.”</strong>
+        </div>
+        <div class="quote-item-box" style="border-left-color: #2E7D32;">
+          <strong style="color:var(--primary-navy); font-size:1.15rem;">“Si tienes voluntad de participar, queremos contar contigo.”</strong>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 1.25rem; justify-content: center; flex-wrap: wrap;">
+        <a href="participa.html" class="btn btn-primary btn-lg">QUIERO PARTICIPAR</a>
+        <a href="que-hacemos.html" class="btn btn-secondary btn-lg">CONOCE NUESTRO TRABAJO</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="assets/images/logo-completo.png" alt="Fundación Innovación Ciudadana">
+          <p class="footer-slogan">
+            “Ser ciudadanos es más que tener derechos, es asumir el poder de transformar”
+          </p>
+          <p style="font-size: 0.85rem; color:#94A3B8;">
+            CIUDADANÍA &bull; INNOVACIÓN &bull; ACCIÓN &bull; TRANSFORMACIÓN
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Navegación</h4>
+          <ul class="footer-links">
+            <li><a href="index.html"><i class="fa-solid fa-chevron-right"></i> Inicio</a></li>
+            <li><a href="quienes-somos.html"><i class="fa-solid fa-chevron-right"></i> Quiénes Somos</a></li>
+            <li><a href="que-hacemos.html"><i class="fa-solid fa-chevron-right"></i> Qué Hacemos</a></li>
+            <li><a href="participa.html"><i class="fa-solid fa-chevron-right"></i> Participa</a></li>
+            <li><a href="actualidad.html"><i class="fa-solid fa-chevron-right"></i> Actualidad</a></li>
+            <li><a href="contacto.html"><i class="fa-solid fa-chevron-right"></i> Contacto</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Líneas de Acción</h4>
+          <ul class="footer-links">
+            <li><a href="que-hacemos.html#educacion"><i class="fa-solid fa-graduation-cap"></i> Educación</a></li>
+            <li><a href="que-hacemos.html#deporte"><i class="fa-solid fa-futbol"></i> Deporte y Recreación</a></li>
+            <li><a href="que-hacemos.html#desarrollo-economico"><i class="fa-solid fa-chart-line"></i> Desarrollo Económico</a></li>
+            <li><a href="que-hacemos.html#inclusion"><i class="fa-solid fa-hand-holding-heart"></i> Inclusión Social</a></li>
+            <li><a href="que-hacemos.html#innovacion"><i class="fa-solid fa-lightbulb"></i> Innovación Social</a></li>
+            <li><a href="que-hacemos.html#cultura"><i class="fa-solid fa-globe"></i> Cultura & Cooperación</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Contacto Institucional</h4>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-location-dot"></i>
+            <div>
+              <strong>Dirección:</strong><br>
+              <span class="placeholder-tag">[AGREGAR DIRECCIÓN INSTITUCIONAL]</span>
+            </div>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-envelope"></i>
+            <div>
+              <strong>Correo:</strong><br>
+              <span class="placeholder-tag">[AGREGAR CORREO INSTITUCIONAL]</span>
+            </div>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-phone"></i>
+            <div>
+              <strong>Teléfono:</strong><br>
+              <span class="placeholder-tag">[AGREGAR TELÉFONO]</span>
+            </div>
+          </div>
+
+          <div class="social-links">
+            <a href="#" class="social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" class="social-btn" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          &copy; 2026 Fundación Innovación Ciudadana. Todos los derechos reservados.
+        </div>
+        <div>
+          Desarrollo Social, Comunitario y Humano de Venezuela
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+
+  <!-- URL Query Parameter Handler for Pre-selecting Contact Reason -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const motivo = urlParams.get('motivo');
+      if (motivo) {
+        const select = document.getElementById('contactReason');
+        if (select) {
+          select.value = motivo;
+        }
+      }
+    });
+  </script>
+</body>
+</html>

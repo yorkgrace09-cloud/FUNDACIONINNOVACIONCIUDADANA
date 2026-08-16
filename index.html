@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fundación Innovación Ciudadana | Ser ciudadanos es asumir el poder de transformar</title>
+  <meta name="description" content="Organización dedicada al desarrollo social, comunitario y humano de Venezuela. Impulsamos educación, innovación, deporte, cultura y participación ciudadana.">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="assets/css/styles.css">
+  
+  <!-- Custom Page Specific Styling for Home -->
+  <style>
+    /* Clean White Hero Section */
+    .hero-section {
+      position: relative;
+      background-color: transparent;
+      color: var(--text-main);
+      padding: 4rem 0 5rem 0;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 3rem;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-title {
+      font-size: clamp(2.3rem, 4.2vw, 3.5rem);
+      font-weight: 800;
+      color: #2D3748;
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-title .highlight-blue-script {
+      display: block;
+      font-family: var(--font-script), 'Caveat', cursive;
+      color: #00509D;
+      font-size: 1.15em;
+      font-weight: 700;
+      line-height: 1.1;
+      margin-top: 0.2rem;
+      position: relative;
+    }
+
+    .hero-title .highlight-blue-script::after {
+      content: '';
+      display: block;
+      width: 75%;
+      height: 4px;
+      background: linear-gradient(90deg, #00509D, #009688);
+      border-radius: 2px;
+      margin-top: 2px;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.05rem, 1.8vw, 1.2rem);
+      color: #4A5568;
+      line-height: 1.65;
+      margin-bottom: 2.25rem;
+      max-width: 580px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    /* Soft organic backdrop behind image cut-out */
+    .hero-image-wrapper {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-backdrop-shape {
+      position: absolute;
+      top: -20px;
+      right: -10px;
+      width: 100%;
+      height: 105%;
+      background: linear-gradient(135deg, #EBF8FF 0%, #FDE8E8 100%);
+      border-radius: 40% 60% 70% 30% / 50% 60% 40% 50%;
+      z-index: 1;
+    }
+
+    .hero-image-frame {
+      position: relative;
+      z-index: 2;
+      border-radius: 36px;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+      border: 6px solid #FFFFFF;
+      width: 100%;
+      max-width: 540px;
+    }
+
+    .hero-image-frame img {
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+
+    .hero-image-frame:hover img {
+      transform: scale(1.03);
+    }
+
+    .hero-badge {
+      position: absolute;
+      bottom: 1.5rem;
+      left: 1.5rem;
+      right: 1.5rem;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-color);
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      color: var(--text-main);
+      z-index: 3;
+    }
+
+    .hero-badge-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--primary-blue);
+      margin-bottom: 0.15rem;
+    }
+
+    /* Section Component Split Composition */
+    .split-composition {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .split-image-container {
+      position: relative;
+    }
+
+    .split-image-container img {
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      width: 100%;
+      height: 440px;
+      object-fit: cover;
+    }
+
+    .split-decoration {
+      position: absolute;
+      top: -20px;
+      left: -20px;
+      width: 140px;
+      height: 140px;
+      background-color: rgba(255, 107, 0, 0.1);
+      border-radius: var(--radius-md);
+      z-index: -1;
+    }
+
+    /* Action Options Grid */
+    .participate-options-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .participate-card {
+      background-color: var(--bg-surface);
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border-color);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: var(--transition);
+    }
+
+    .participate-card:hover {
+      border-color: var(--accent-warm);
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .participate-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: rgba(255, 107, 0, 0.1);
+      color: var(--accent-warm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin: 0 auto 1.25rem auto;
+    }
+
+    /* CTA Section */
+    .cta-box {
+      background: #FFFFFF;
+      color: var(--primary-navy);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 4.5rem 3rem;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      position: relative;
+    }
+
+    .cta-title {
+      font-size: clamp(2rem, 3.5vw, 2.75rem);
+      font-weight: 800;
+      color: var(--primary-navy);
+      margin-bottom: 1rem;
+    }
+
+    .cta-desc {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      max-width: 680px;
+      margin: 0 auto 2.5rem auto;
+    }
+
+    @media (max-width: 992px) {
+      .hero-grid, .split-composition {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-image-frame img {
+        height: 380px;
+      }
+
+      .participate-options-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 576px) {
+      .participate-options-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-buttons {
+        flex-direction: column;
+      }
+      .hero-buttons .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header / Navigation -->
+  <header class="header">
+    <div class="container">
+      <nav class="navbar">
+        <a href="index.html" class="brand-logo" aria-label="Inicio Fundación Innovación Ciudadana">
+          <img src="assets/images/logo-funda.png" alt="Logo Fundación Innovación Ciudadana">
+        </a>
+
+        <!-- Desktop Menu -->
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link active">INICIO</a></li>
+          <li><a href="quienes-somos.html" class="nav-link">QUIÉNES SOMOS</a></li>
+          <li><a href="que-hacemos.html" class="nav-link">QUÉ HACEMOS</a></li>
+          <li><a href="participa.html" class="nav-link">PARTICIPA</a></li>
+          <li><a href="actualidad.html" class="nav-link">ACTUALIDAD</a></li>
+          <li><a href="contacto.html" class="nav-link">CONTACTO</a></li>
+        </ul>
+
+        <!-- Action Buttons -->
+        <div class="header-actions">
+          <a href="participa.html#propon-iniciativa" class="btn btn-outline-secondary btn-sm">PROPÓN UNA INICIATIVA</a>
+          <a href="participa.html#se-voluntario" class="btn btn-primary btn-sm">QUIERO SER VOLUNTARIO</a>
+        </div>
+
+        <!-- Mobile Hamburger Toggle -->
+        <button class="mobile-toggle" id="mobileToggleBtn" aria-label="Abrir Menú">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="mobile-drawer" id="mobileDrawer">
+    <div class="mobile-drawer-header">
+      <img src="assets/images/logo-completo.png" alt="Fundación Innovación Ciudadana">
+      <button class="mobile-close" id="mobileCloseBtn" aria-label="Cerrar Menú">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <ul class="mobile-nav-list">
+      <li><a href="index.html" class="mobile-nav-link active">INICIO</a></li>
+      <li><a href="quienes-somos.html" class="mobile-nav-link">QUIÉNES SOMOS</a></li>
+      <li><a href="que-hacemos.html" class="mobile-nav-link">QUÉ HACEMOS</a></li>
+      <li><a href="participa.html" class="mobile-nav-link">PARTICIPA</a></li>
+      <li><a href="actualidad.html" class="mobile-nav-link">ACTUALIDAD</a></li>
+      <li><a href="contacto.html" class="mobile-nav-link">CONTACTO</a></li>
+    </ul>
+    <div class="mobile-drawer-actions">
+      <a href="participa.html#propon-iniciativa" class="btn btn-outline-secondary" style="width:100%">PROPÓN UNA INICIATIVA</a>
+      <a href="participa.html#se-voluntario" class="btn btn-primary" style="width:100%">QUIERO SER VOLUNTARIO</a>
+    </div>
+  </aside>
+
+  <!-- HERO SECTION (Clean White Background) -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="section-tag">
+            <i class="fa-solid fa-sparkles text-amber-500"></i> Innovación &bull; Ciudadanía &bull; Acción
+          </div>
+          <h1 class="hero-title">
+            “Ser ciudadanos es más que tener derechos,
+            <span class="highlight-blue-script">es asumir el poder de transformar”</span>
+          </h1>
+          <p class="hero-subtitle">
+            Impulsamos educación, innovación, participación y oportunidades para construir comunidades más justas, inclusivas y sostenibles.
+          </p>
+          <div class="hero-buttons">
+            <a href="que-hacemos.html" class="btn btn-secondary btn-lg">
+              CONOCE NUESTRO TRABAJO <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <a href="participa.html" class="btn btn-outline-secondary btn-lg">
+              QUIERO PARTICIPAR <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-image-wrapper">
+          <div class="hero-image-frame">
+            <img src="assets/images/hero-community.jpg" alt="Comunidad activa transformando su entorno">
+            <div class="hero-badge">
+              <div class="hero-badge-title"><i class="fa-solid fa-users"></i> Acción Comunitaria</div>
+              <p style="font-size: 0.85rem; color:var(--text-muted);">Conectando talento y voluntariado para el progreso local de Venezuela.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1: UNA CIUDADANÍA QUE TRANSFORMA -->
+  <section class="section-padding bg-white">
+    <div class="container">
+      <div class="text-center" style="max-width: 850px; margin: 0 auto;">
+        <span class="section-tag">Nuestra Identidad</span>
+        <h2 class="section-title">Una ciudadanía que transforma</h2>
+        <p class="section-lead" style="margin: 0 auto 2.25rem auto;">
+          Somos una organización comprometida con el desarrollo social, comunitario y humano de Venezuela. Trabajamos para convertir necesidades y capacidades de las comunidades en oportunidades de transformación.
+        </p>
+        <div>
+          <a href="quienes-somos.html" class="btn btn-secondary btn-lg">
+            <i class="fa-solid fa-arrow-right"></i> CONOCE LA FUNDACIÓN
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: EL CAMBIO COMIENZA CUANDO PARTICIPAMOS -->
+  <section class="section-padding" style="background-color: var(--bg-muted);">
+    <div class="container">
+      <div class="split-composition">
+        <div class="split-image-container instagram-embed-card" style="background: #FFFFFF; border-radius: var(--radius-lg); border: 1px solid var(--border-color); box-shadow: var(--shadow-md); overflow: hidden; min-height: 680px;">
+          <!-- Instagram Header Bar -->
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.85rem 1.25rem; border-bottom: 1px solid var(--border-color); background: #FAFAFA;">
+            <div style="display: flex; align-items: center; gap: 0.6rem;">
+              <i class="fa-brands fa-instagram" style="font-size: 1.4rem; color: #E1306C;"></i>
+              <span style="font-weight: 700; font-size: 0.9rem; color: var(--primary-navy);">@innovacionciudadana</span>
+            </div>
+            <a href="https://www.instagram.com/p/Db4FwmnmucP/" target="_blank" rel="noopener noreferrer" style="font-size: 0.8rem; font-weight: 700; color: var(--primary-blue); background: rgba(0,80,157,0.08); padding: 0.35rem 0.85rem; border-radius: var(--radius-full);">
+              Ver en Instagram <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+          </div>
+
+          <!-- Instagram Embed Frame -->
+          <iframe src="https://www.instagram.com/p/Db4FwmnmucP/embed" width="100%" height="680" frameborder="0" scrolling="no" allowtransparency="true" style="border:none; overflow:hidden; display:block; min-height: 680px;"></iframe>
+        </div>
+        <div class="split-content">
+          <span class="section-tag">Modelo de Impacto</span>
+          <h2 class="section-title">El cambio comienza cuando participamos</h2>
+          <p class="section-lead" style="margin-bottom: 1.75rem;">
+            Creemos que cada comunidad tiene capacidades, talentos e ideas que pueden convertirse en soluciones. Nuestro trabajo consiste en conectar esas capacidades con conocimiento, recursos, alianzas y oportunidades.
+          </p>
+          <div style="display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem;">
+            <div style="display: flex; gap: 1rem; align-items: flex-start;">
+              <div style="background-color: var(--primary-navy); color:#FFF; width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <i class="fa-solid fa-check"></i>
+              </div>
+              <div>
+                <strong style="color:var(--primary-navy); font-size:1.05rem;">Diagnóstico Participativo</strong>
+                <p style="color:var(--text-muted); font-size:0.925rem;">Escuchamos activamente las necesidades reales de cada territorio.</p>
+              </div>
+            </div>
+            <div style="display: flex; gap: 1rem; align-items: flex-start;">
+              <div style="background-color: var(--accent-warm); color:#FFF; width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <i class="fa-solid fa-lightbulb"></i>
+              </div>
+              <div>
+                <strong style="color:var(--primary-navy); font-size:1.05rem;">Innovación Aplicada</strong>
+                <p style="color:var(--text-muted); font-size:0.925rem;">Diseñamos soluciones sostenibles potenciando el talento local.</p>
+              </div>
+            </div>
+          </div>
+          <a href="participa.html" class="btn btn-outline-primary">
+            SÉ PARTE DE ESTA RED <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: NUESTRAS LÍNEAS DE ACCIÓN -->
+  <section class="section-padding bg-white">
+    <div class="container">
+      <div class="text-center" style="margin-bottom: 3.5rem;">
+        <span class="section-tag">Áreas Estratégicas</span>
+        <h2 class="section-title">Nuestras líneas de acción</h2>
+        <p class="section-lead" style="margin: 0 auto;">
+          Desarrollamos programas articulados que abarcan los pilares fundamentales del progreso humano y social.
+        </p>
+      </div>
+
+      <div class="grid-6">
+        <!-- 1. Educación -->
+        <div class="card">
+          <div class="card-icon" style="color:#004E89; background:rgba(0,78,137,0.1);">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <h3 class="card-title">Educación</h3>
+          <p class="card-text">
+            Impulsamos programas educativos, formación técnica y proyectos que amplían las oportunidades de aprendizaje y desarrollo.
+          </p>
+          <div class="card-footer">
+            <a href="que-hacemos.html#educacion" style="color:var(--primary-blue); font-weight:700; font-size:0.9rem;">
+              Saber más <i class="fa-solid fa-chevron-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 2. Deporte y recreación -->
+        <div class="card">
+          <div class="card-icon" style="color:#E65100; background:rgba(230,81,0,0.1);">
+            <i class="fa-solid fa-futbol"></i>
+          </div>
+          <h3 class="card-title">Deporte y recreación</h3>
+          <p class="card-text">
+            Promovemos el deporte y la recreación como herramientas de inclusión, convivencia y desarrollo integral.
+          </p>
+          <div class="card-footer">
+            <a href="que-hacemos.html#deporte" style="color:var(--accent-warm); font-weight:700; font-size:0.9rem;">
+              Saber más <i class="fa-solid fa-chevron-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 3. Desarrollo económico y empleo -->
+        <div class="card">
+          <div class="card-icon" style="color:#2E7D32; background:rgba(46,125,50,0.1);">
+            <i class="fa-solid fa-chart-line"></i>
+          </div>
+          <h3 class="card-title">Desarrollo económico y empleo</h3>
+          <p class="card-text">
+            Impulsamos capacitación, emprendimiento y modelos de desarrollo local que generen oportunidades.
+          </p>
+          <div class="card-footer">
+            <a href="que-hacemos.html#desarrollo-economico" style="color:#2E7D32; font-weight:700; font-size:0.9rem;">
+              Saber más <i class="fa-solid fa-chevron-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 4. Inclusión y asistencia social -->
+        <div class="card">
+          <div class="card-icon" style="color:#D32F2F; background:rgba(211,47,47,0.1);">
+            <i class="fa-solid fa-hand-holding-heart"></i>
+          </div>
+          <h3 class="card-title">Inclusión y asistencia social</h3>
+          <p class="card-text">
+            Trabajamos por el bienestar, la inclusión y la protección de personas y comunidades en situación de vulnerabilidad.
+          </p>
+          <div class="card-footer">
+            <a href="que-hacemos.html#inclusion" style="color:#D32F2F; font-weight:700; font-size:0.9rem;">
+              Saber más <i class="fa-solid fa-chevron-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 5. Innovación e investigación -->
+        <div class="card">
+          <div class="card-icon" style="color:#009688; background:rgba(0,150,136,0.1);">
+            <i class="fa-solid fa-microchip"></i>
+          </div>
+          <h3 class="card-title">Innovación e investigación</h3>
+          <p class="card-text">
+            Promovemos nuevas ideas, investigación y tecnología para encontrar soluciones a los desafíos sociales.
+          </p>
+          <div class="card-footer">
+            <a href="que-hacemos.html#innovacion" style="color:#009688; font-weight:700; font-size:0.9rem;">
+              Saber más <i class="fa-solid fa-chevron-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 6. Cultura y cooperación -->
+        <div class="card">
+          <div class="card-icon" style="color:#7B1FA2; background:rgba(123,31,162,0.1);">
+            <i class="fa-solid fa-globe"></i>
+          </div>
+          <h3 class="card-title">Cultura y cooperación</h3>
+          <p class="card-text">
+            Fortalecemos la participación, la cultura, el voluntariado y las alianzas nacionales e internacionales.
+          </p>
+          <div class="card-footer">
+            <a href="que-hacemos.html#cultura" style="color:#7B1FA2; font-weight:700; font-size:0.9rem;">
+              Saber más <i class="fa-solid fa-chevron-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: DE LAS IDEAS A LA ACCIÓN -->
+  <section class="section-padding" style="background-color: var(--bg-muted);">
+    <div class="container">
+      <div class="text-center" style="margin-bottom: 3.5rem;">
+        <span class="section-tag">Metodología</span>
+        <h2 class="section-title">De las ideas a la acción</h2>
+        <p class="section-lead" style="margin: 0 auto;">
+          Un proceso riguroso y transparente que transforma inquietudes en proyectos de impacto perdurable.
+        </p>
+      </div>
+
+      <div class="steps-grid">
+        <!-- Step 1 -->
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <h3 class="step-title">ESCUCHAMOS</h3>
+          <p class="step-desc">Conocemos las necesidades y capacidades de las comunidades.</p>
+        </div>
+        <!-- Step 2 -->
+        <div class="step-card">
+          <div class="step-number" style="background:linear-gradient(135deg, #004E89, #009688);">2</div>
+          <h3 class="step-title">DISEÑAMOS</h3>
+          <p class="step-desc">Convertimos necesidades en proyectos y soluciones.</p>
+        </div>
+        <!-- Step 3 -->
+        <div class="step-card">
+          <div class="step-number" style="background:linear-gradient(135deg, #FF6B00, #F59E0B);">3</div>
+          <h3 class="step-title">CONECTAMOS</h3>
+          <p class="step-desc">Articulamos personas, organizaciones y recursos.</p>
+        </div>
+        <!-- Step 4 -->
+        <div class="step-card">
+          <div class="step-number" style="background:linear-gradient(135deg, #2E7D32, #4CAF50);">4</div>
+          <h3 class="step-title">EJECUTAMOS</h3>
+          <p class="step-desc">Llevamos las iniciativas a la realidad.</p>
+        </div>
+        <!-- Step 5 -->
+        <div class="step-card">
+          <div class="step-number" style="background:linear-gradient(135deg, #7B1FA2, #9C27B0);">5</div>
+          <h3 class="step-title">EVALUAMOS</h3>
+          <p class="step-desc">Medimos resultados, aprendemos y mejoramos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: PARTICIPACIÓN CIUDADANA -->
+  <section class="section-padding bg-white">
+    <div class="container">
+      <div class="text-center" style="max-width: 800px; margin: 0 auto 3rem auto;">
+        <span class="section-tag">Formas de Formar Parte</span>
+        <h2 class="section-title">La transformación necesita ciudadanos que quieran participar</h2>
+        <p class="section-lead" style="margin: 0 auto;">
+          Tiempo, conocimiento, experiencia, ideas, recursos o talento. Todos tenemos algo que aportar.
+        </p>
+      </div>
+
+      <div class="participate-options-grid">
+        <div class="participate-card">
+          <div class="participate-icon"><i class="fa-solid fa-user-gear"></i></div>
+          <h3 style="font-size: 1.2rem; margin-bottom: 0.75rem; color:var(--primary-navy);">SOY VOLUNTARIO</h3>
+          <p style="font-size: 0.9rem; color:var(--text-muted); margin-bottom: 1.5rem;">Dona tu tiempo y conocimiento para apoyar actividades y talleres.</p>
+          <a href="participa.html#se-voluntario" class="btn btn-outline-secondary btn-sm" style="width:100%;">Postularme</a>
+        </div>
+
+        <div class="participate-card">
+          <div class="participate-icon" style="color:var(--primary-blue); background:rgba(0,78,137,0.1);"><i class="fa-solid fa-handshake"></i></div>
+          <h3 style="font-size: 1.2rem; margin-bottom: 0.75rem; color:var(--primary-navy);">QUIERO SER ALIADO</h3>
+          <p style="font-size: 0.9rem; color:var(--text-muted); margin-bottom: 1.5rem;">Construye alianzas institucionales, académicas o empresariales.</p>
+          <a href="participa.html#ser-aliado" class="btn btn-outline-secondary btn-sm" style="width:100%;">Conectar</a>
+        </div>
+
+        <div class="participate-card">
+          <div class="participate-icon" style="color:#2E7D32; background:rgba(46,125,50,0.1);"><i class="fa-solid fa-lightbulb"></i></div>
+          <h3 style="font-size: 1.2rem; margin-bottom: 0.75rem; color:var(--primary-navy);">QUIERO PROPONER UNA INICIATIVA</h3>
+          <p style="font-size: 0.9rem; color:var(--text-muted); margin-bottom: 1.5rem;">Presenta ideas innovadoras para dar solución a tu comunidad.</p>
+          <a href="participa.html#propon-iniciativa" class="btn btn-outline-secondary btn-sm" style="width:100%;">Presentar</a>
+        </div>
+
+        <div class="participate-card">
+          <div class="participate-icon" style="color:#7B1FA2; background:rgba(123,31,162,0.1);"><i class="fa-solid fa-heart-pulse"></i></div>
+          <h3 style="font-size: 1.2rem; margin-bottom: 0.75rem; color:var(--primary-navy);">QUIERO APOYAR</h3>
+          <p style="font-size: 0.9rem; color:var(--text-muted); margin-bottom: 1.5rem;">Contribuye con recursos y respaldo técnico para iniciativas sociales.</p>
+          <a href="participa.html#apoyar-proyectos" class="btn btn-outline-secondary btn-sm" style="width:100%;">Aportar</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: MINIMALIST QUOTE -->
+  <section class="section-padding bg-white" style="padding-top: 0;">
+    <div class="container">
+      <div class="quote-banner">
+        <h2 class="quote-text">
+          “Venezuela puede transformarse desde sus comunidades y desde la participación de sus ciudadanos.”
+        </h2>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="section-padding" style="background-color: var(--bg-muted);">
+    <div class="container">
+      <div class="cta-box">
+        <h2 class="cta-title">¿Quieres ser parte de la transformación?</h2>
+        <p class="cta-desc">
+          Construyamos juntos proyectos que generen oportunidades y dejen una huella positiva.
+        </p>
+        <div style="display: flex; gap: 1.25rem; justify-content: center; flex-wrap: wrap;">
+          <a href="participa.html" class="btn btn-primary btn-lg">
+            <i class="fa-solid fa-hands-holding-heart"></i> PARTICIPA
+          </a>
+          <a href="contacto.html" class="btn btn-secondary btn-lg">
+            <i class="fa-solid fa-paper-plane"></i> CONTÁCTANOS
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Col 1: Brand & Slogan -->
+        <div class="footer-brand">
+          <img src="assets/images/logo-completo.png" alt="Fundación Innovación Ciudadana">
+          <p class="footer-slogan">
+            “Ser ciudadanos es más que tener derechos, es asumir el poder de transformar”
+          </p>
+          <p style="font-size: 0.85rem; color:#94A3B8;">
+            CIUDADANÍA &bull; INNOVACIÓN &bull; ACCIÓN &bull; TRANSFORMACIÓN
+          </p>
+        </div>
+
+        <!-- Col 2: Navigation Links -->
+        <div>
+          <h4 class="footer-heading">Navegación</h4>
+          <ul class="footer-links">
+            <li><a href="index.html"><i class="fa-solid fa-chevron-right"></i> Inicio</a></li>
+            <li><a href="quienes-somos.html"><i class="fa-solid fa-chevron-right"></i> Quiénes Somos</a></li>
+            <li><a href="que-hacemos.html"><i class="fa-solid fa-chevron-right"></i> Qué Hacemos</a></li>
+            <li><a href="participa.html"><i class="fa-solid fa-chevron-right"></i> Participa</a></li>
+            <li><a href="actualidad.html"><i class="fa-solid fa-chevron-right"></i> Actualidad</a></li>
+            <li><a href="contacto.html"><i class="fa-solid fa-chevron-right"></i> Contacto</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Action Lines -->
+        <div>
+          <h4 class="footer-heading">Líneas de Acción</h4>
+          <ul class="footer-links">
+            <li><a href="que-hacemos.html#educacion"><i class="fa-solid fa-graduation-cap"></i> Educación</a></li>
+            <li><a href="que-hacemos.html#deporte"><i class="fa-solid fa-futbol"></i> Deporte y Recreación</a></li>
+            <li><a href="que-hacemos.html#desarrollo-economico"><i class="fa-solid fa-chart-line"></i> Desarrollo Económico</a></li>
+            <li><a href="que-hacemos.html#inclusion"><i class="fa-solid fa-hand-holding-heart"></i> Inclusión Social</a></li>
+            <li><a href="que-hacemos.html#innovacion"><i class="fa-solid fa-lightbulb"></i> Innovación Social</a></li>
+            <li><a href="que-hacemos.html#cultura"><i class="fa-solid fa-globe"></i> Cultura & Cooperación</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Contact & Social -->
+        <div>
+          <h4 class="footer-heading">Contacto Institucional</h4>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-location-dot"></i>
+            <div>
+              <strong>Dirección:</strong><br>
+              <span class="placeholder-tag">[AGREGAR DIRECCIÓN INSTITUCIONAL]</span>
+            </div>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-envelope"></i>
+            <div>
+              <strong>Correo:</strong><br>
+              <span class="placeholder-tag">[AGREGAR CORREO INSTITUCIONAL]</span>
+            </div>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-phone"></i>
+            <div>
+              <strong>Teléfono:</strong><br>
+              <span class="placeholder-tag">[AGREGAR TELÉFONO]</span>
+            </div>
+          </div>
+
+          <div class="social-links">
+            <a href="#" class="social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" class="social-btn" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          &copy; 2026 Fundación Innovación Ciudadana. Todos los derechos reservados.
+        </div>
+        <div>
+          Desarrollo Social, Comunitario y Humano de Venezuela
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
